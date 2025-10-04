@@ -1,0 +1,177 @@
+<!-- this is the final project for the HTML course from CODEDEX
+I implemented a small script to calculate the order total using classic JS -->
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Popeye's Order Menu</title>
+        <style>
+            body {
+                font-size: 18px;
+                font-family: Arial, sans-serif;
+            }
+
+            <!-- h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            h3 {
+                font-size: 24px;
+            }
+
+            h4 {
+                font-size: 20px;
+            } -->
+
+            p, label, input, textarea {
+                font-size: 16px;
+            }
+
+            nav ul li a {
+                font-size: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Popeye's Louisiana Kitchen </h1>
+            <figure>
+                <img id="header-img" src="https://imgs.search.brave.com/Wv9suPcxYZWG5zmzwiVs6h_bMK8V7NEMumWanc3bKBw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wb3Bl/eWVzbWVudXVzYS5j/b20vd3AtY29udGVu/dC91cGxvYWRzLzIw/MjUvMDIvUG9wZXll/cy1NZW51LUhlcm8t/U2VjdGlvbi0xLTEw/MjR4MzIwLndlYnA"
+                alt="popeyes menu failed to display">
+            </figure>
+            <nav>
+                <ul id="ul_nav">
+                    <li><a href="#menu-section">#menu</a></li>
+                    <li><a href="#order-section">#order form</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section id="menu-section">
+                <h2>Menu</h2>
+                <article>
+                    <h3>Classic Chicken Sandwich</h3>
+                    <img src="https://popeyesmenuusa.com/wp-content/uploads/2025/02/Classic-Chicken-Sandwich-300x300.webp" alt="classic chicken sandwich">
+                    <p>The sandwich that started it all. A crispy, juicy chicken fillet nestled in a buttery brioche bun, topped with crunchy pickles and creamy mayo. Simplicity at its finest making the Popeyes combos a huge meal.
+                        <br><u>Price: 5.49$</u></p>
+                </article>
+                <article>
+                    <h3>Ghost Pepper with Bacon and Cheese</h3>
+                    <img src="https://popeyesmenuusa.com/wp-content/uploads/2025/02/Ghost-Pepper-Chicken-Sandwich-with-Bacon-Cheese-300x300.webp" alt="ghost pepper sandwich">
+                    <p>For the brave hearts! A crispy chicken fillet infused with ghost pepper seasoning, topped with smoky bacon and melted cheese, all wrapped in a soft brioche bun. It's a spicy thrill ride with Popeyes combos!
+                        <br><u>Price: 7.69$</u></p>
+                </article>
+                <article>
+                    <h3>3Pc Signature Chicken</h3>
+                    <img src="https://popeyesmenuusa.com/wp-content/uploads/2025/02/3pc-chicken-deal-300x300.webp" alt="3pc chicken">
+                    <p>Popeyes chicken menu specials start with 3 pieces (1Pc Leg, 1Pc Wing, 1Pc Thigh Classic) of signature Popeyes chicken deal offered for just $5. You can customize your order by selecting classic or spicy. Spice it up or keep it classic-your order, your rules!
+                        <br><u>Price: 5.00$</u></p>
+                </article>
+                <article>
+                    <h3>5Pc Tenders Combo</h3>
+                    <img src="https://popeyesmenuusa.com/wp-content/uploads/2025/02/5Pc-Classic-Tenders-Combo-300x300.webp" alt="5pc tender combo">
+                    <p>If three tenders aren't enough, then the 5Pc Tenders Meal is here to satisfy your cravings! you can enjoy it solo or with friend by making it a combo with a refreshing drink. With 5 classic tenders and 2 dipping sauces
+                        <br><u>Price: 16.39$</u></p>
+                </article>
+
+            </section>
+            <!-- The "Place Your Order" section must include a <form> element with the following inputs:
+            Number inputs for each menu item (make sure to validate input with a minimum of 0).
+            Radio and/or checkbox inputs for things like sides and add-ons.
+            At least one <textarea> element for one of the items (for special requests).
+            A submit input that says "Go To Checkout".
+            Note: Make sure to include a <label> element for each <input> element. -->
+            <section id="order-section">
+                <h2>Place Your Order</h2>
+                <br>
+                <form>
+                    <h3>Please enter the number of each item to order</h3><br>
+                    <label for="classic-chicken-input">Number of Classic Chicken Sandwiches: </label><input type="number" id="classic-chicken-input" min="0" required><br>
+                    <label for="ghost-pepper-input">Number of Ghost Pepper with Bacon and Cheese: </label><input type="number" id="ghost-pepper-input" min="0" required><br>
+                    <label for="3pc-chicken-input">Number of 3Pc Signature Chicken: </label><input type="number" id="3pc-chicken-input" min="0" required><br>
+                    <label for="5pc-tender-input">Number of 5Pc Tenders Combo: </label><input type="number" id="5pc-tender-input" min="0" required><br>
+                    <br><br>
+                    <h3>What Sides would you like?</h3>
+                    <h4>Each side costs 3$</h4><br>
+                    <label for="mashed-potatoes"><input type="checkbox" id="mashed-potatoes">Mashed Potatoes with Cajun Gravy</label><br>
+                    <label for="mac-cheese"></label><input type="checkbox" id="mac-cheese">Mac and Cheese</label><br>
+                    <label for="cajun-fries"></label><input type="checkbox" id="cajun-fries">Cajun Fries</label><br>
+                    <label for="biscuits"></label><input type="checkbox" id="biscuits">Biscuits</label><br>
+                    <label for="coleslaw"></label><input type="checkbox" id="coleslaw">Coleslaw</label><br>
+                    <br>
+                    <textarea rows="7" cols="42" placeholder="Please enter an special requests for the classic chicken sandwich if you ordered it"></textarea>
+                    <br>
+                    <h3 id="total-display">Order total: 0.00$</h3>
+                    <br>
+                    <input type="submit" value="Go To Checkout">
+                </form>
+            </section>
+        </main>
+        <footer>
+            <p>Made with love by: Coder Legoat James</p>
+        </footer>
+        <script>
+            //define prices
+            const prices = {
+                classicChicken: 5.49,
+                ghostPepper: 7.69,
+                threePcChicken: 5.00,
+                fivePcTender: 16.39,
+                side: 3.00
+            }
+
+            //get amounts for inputs
+            const quantityInputs = [
+                document.getElementById('classic-chicken-input'),
+                document.getElementById('ghost-pepper-input'),
+                document.getElementById('3pc-chicken-input'),
+                document.getElementById('5pc-tender-input')
+            ]
+
+            const sideCheckboxes = [
+                document.getElementById('mashed-potatoes'),
+                document.getElementById('mac-cheese'),
+                document.getElementById('cajun-fries'),
+                document.getElementById('biscuits'),
+                document.getElementById('coleslaw')
+            ]
+
+            const totalDisplay = document.getElementById('total-display')
+
+            function calculateTotal(){
+                console.log("callculateTotal function running")
+                let total = 0
+
+                total += prices.classicChicken * quantityInputs[0].value
+                total += prices.ghostPepper * quantityInputs[1].value
+                total += prices.threePcChicken * quantityInputs[2].value
+                total += prices.fivePcTender * quantityInputs[3].value
+
+                sideCheckboxes.forEach(element =>{
+                    //if the element is activated (box is checked) we add 3 to total
+                    if (element.checked) {
+                        total += prices.side;
+                    }
+                })
+
+                //totalDisplay.textContent(`Order total: ${total}$`)
+                totalDisplay.textContent = `Order Total: $${total.toFixed(2)}`;
+   
+            }
+            quantityInputs.forEach(input => {
+                input.addEventListener('input', calculateTotal)
+            })
+
+            sideCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', calculateTotal);
+            })
+
+            calculateTotal()
+        </script>
+    </body>
+</html>
